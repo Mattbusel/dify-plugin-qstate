@@ -1,0 +1,34 @@
+identity:
+  name: verify_receipt
+  author: tensorust
+  label:
+    en_US: Verify Receipt
+description:
+  human:
+    en_US: Check a qstate notary receipt. Free. Both the ML-DSA-87 and the SLH-DSA signature must verify; for a batch
+      item, the Merkle inclusion proof is checked too.
+  llm: Verifies a qstate notary receipt (from Notarize Hash or Notarize Batch) and reports each signature half (ml_dsa,
+    slh_dsa), whether the signed fields match, and for a batch item whether its inclusion proof leads to the signed root.
+    Free.
+parameters:
+- name: receipt
+  type: string
+  required: true
+  label:
+    en_US: Receipt
+  human_description:
+    en_US: The receipt JSON exactly as issued.
+  llm_description: The receipt JSON object exactly as issued by the notary.
+  form: llm
+- name: item
+  type: string
+  required: false
+  label:
+    en_US: Batch item
+  human_description:
+    en_US: 'For a batch receipt: the item JSON {hash, index, audit_path} from the batch answer.'
+  llm_description: 'Batch receipts only: the item JSON {hash, index, audit_path} to check against the signed root.'
+  form: llm
+extra:
+  python:
+    source: tools/verify_receipt.py

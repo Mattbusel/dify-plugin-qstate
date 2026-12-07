@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>qstate</title>
+  <rect width="64" height="64" fill="#0A0B0F"/>
+  <g stroke="#F2EDE4" stroke-width="2.5" fill="none">
+    <circle cx="30" cy="30" r="15"/>
+    <line x1="40" y1="40" x2="51" y2="51"/>
+  </g>
+  <g fill="#E8613F">
+    <rect x="25" y="25" width="10" height="10"/>
+    <rect x="47" y="47" width="9" height="9"/>
+  </g>
+</svg>

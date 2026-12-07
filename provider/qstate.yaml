@@ -1,0 +1,20 @@
+identity:
+  author: tensorust
+  name: qstate
+  label:
+    en_US: qstate Swap and Post-Quantum Receipts
+  description:
+    en_US: Non-custodial swap quotes with unsigned transactions across EVM chains, Solana and cross-chain
+      (incl. BTC), post-quantum notary receipts (ML-DSA-87 + SLH-DSA) for executed swaps, and free receipt verification.
+  icon: icon.svg
+  tags:
+  - utilities
+  - finance
+  - business
+tools:
+- tools/swap_quote.yaml
+- tools/swap_receipt.yaml
+- tools/verify_receipt.yaml
+extra:
+  python:
+    source: provider/qstate.py

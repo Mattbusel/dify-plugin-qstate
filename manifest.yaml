@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: tensorust
+name: qstate
+label:
+  en_US: qstate Swap and Post-Quantum Receipts
+description:
+  en_US: Non-custodial swap quotes with unsigned transactions across EVM chains, Solana and cross-chain
+    (incl. BTC), post-quantum notary receipts (ML-DSA-87 + SLH-DSA) for executed swaps, and free receipt verification.
+icon: icon.svg
+created_at: '2026-12-07T00:00:00Z'
+privacy: PRIVACY.md
+repo: https://github.com/Mattbusel/dify-plugin-qstate
+contact: mattbusel@tensorust.com
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+  - provider/qstate.yaml
+meta:
+  version: 0.0.1
+  minimum_dify_version: 1.0.0
+  arch:
+  - amd64
+  - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+tags:
+- utilities
+- finance
+- business
+network:
+  domains:
+  - qstate.tensorust.com

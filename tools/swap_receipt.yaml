@@ -1,0 +1,71 @@
+identity:
+  name: swap_receipt
+  author: tensorust
+  label:
+    en_US: Swap Receipt
+description:
+  human:
+    en_US: Free post-quantum notary receipt for a swap that went through, signed with ML-DSA-87 and SLH-DSA over the
+      chain's record of the transaction.
+  llm: After the taker has signed and sent a transaction from Swap Quote, returns a free notary receipt of the executed
+    swap (chain, transaction, block, parties, tokens and amounts read from the chain) signed with ML-DSA-87 (FIPS 204)
+    and SLH-DSA-SHAKE-256f (FIPS 205). Failed or unknown transactions get no receipt.
+parameters:
+- name: chain
+  type: select
+  required: true
+  label:
+    en_US: Chain
+  human_description:
+    en_US: Chain the swap was sent on.
+  llm_description: Chain the swap transaction was sent on.
+  form: llm
+  options:
+  - value: ethereum
+    label:
+      en_US: ethereum
+  - value: base
+    label:
+      en_US: base
+  - value: arbitrum
+    label:
+      en_US: arbitrum
+  - value: optimism
+    label:
+      en_US: optimism
+  - value: polygon
+    label:
+      en_US: polygon
+  - value: bsc
+    label:
+      en_US: bsc
+  - value: avalanche
+    label:
+      en_US: avalanche
+  - value: linea
+    label:
+      en_US: linea
+  - value: solana
+    label:
+      en_US: solana
+- name: tx_hash
+  type: string
+  required: true
+  label:
+    en_US: Transaction hash or order id
+  human_description:
+    en_US: EVM transaction hash, Solana transaction signature, or CoW order uid.
+  llm_description: The executed swap's EVM transaction hash (0x + 64 hex), Solana signature, or CoW order uid.
+  form: llm
+- name: quote_id
+  type: string
+  required: false
+  label:
+    en_US: Quote id
+  human_description:
+    en_US: Optional quote_id from Swap Quote, to link the receipt to the quote.
+  llm_description: Optional quote_id returned by Swap Quote, linking the receipt to that quote.
+  form: llm
+extra:
+  python:
+    source: tools/swap_receipt.py

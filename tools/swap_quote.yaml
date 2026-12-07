@@ -1,0 +1,193 @@
+identity:
+  name: swap_quote
+  author: tensorust
+  label:
+    en_US: Swap Quote
+description:
+  human:
+    en_US: Best-price swap quote with an unsigned transaction for your own wallet, on EVM chains, Solana or cross-chain
+      (incl. BTC). Free to call. Tensorust's 0.85% integrator fee is included and itemised in every quote.
+  llm: Returns a swap quote and an unsigned transaction for the taker's own wallet to sign (EVM chains, Solana, cross-chain
+    incl. native BTC), comparing 0x, KyberSwap, Velora, CoW, Jupiter, Relay, LI.FI, deBridge and THORChain. Includes
+    Tensorust's 0.85% integrator fee, already deducted from the quoted output and itemised in the result (fee.amount,
+    fee.recipient). Never moves funds; nothing happens until the taker signs and sends the transaction. Sanctioned wallets
+    are refused. After the swap is sent, Swap Receipt issues a free post-quantum receipt for it.
+parameters:
+- name: chain
+  type: select
+  required: true
+  label:
+    en_US: Chain
+  human_description:
+    en_US: Chain the taker sells on.
+  llm_description: Chain the taker sells on.
+  form: llm
+  options:
+  - value: ethereum
+    label:
+      en_US: ethereum
+  - value: base
+    label:
+      en_US: base
+  - value: arbitrum
+    label:
+      en_US: arbitrum
+  - value: optimism
+    label:
+      en_US: optimism
+  - value: polygon
+    label:
+      en_US: polygon
+  - value: bsc
+    label:
+      en_US: bsc
+  - value: avalanche
+    label:
+      en_US: avalanche
+  - value: linea
+    label:
+      en_US: linea
+  - value: bitcoin
+    label:
+      en_US: bitcoin
+  - value: solana
+    label:
+      en_US: solana
+- name: sell_token
+  type: string
+  required: true
+  label:
+    en_US: Sell token
+  human_description:
+    en_US: Token address (EVM 0x..., Solana mint) or native.
+  llm_description: Token to sell, as an address (EVM 0x..., Solana mint) or native / SOL / BTC.
+  form: llm
+- name: buy_token
+  type: string
+  required: true
+  label:
+    en_US: Buy token
+  human_description:
+    en_US: Token to receive (on the destination chain if set).
+  llm_description: Token to receive, as an address or native (on dest_chain if set).
+  form: llm
+- name: sell_amount
+  type: string
+  required: true
+  label:
+    en_US: Sell amount
+  human_description:
+    en_US: Whole number of the sell token's base units (1000000 = 1 USDC).
+  llm_description: Integer amount in the sell token's base units (1000000 = 1 USDC, 10^18 = 1 ETH).
+  form: llm
+- name: taker
+  type: string
+  required: true
+  label:
+    en_US: Taker wallet
+  human_description:
+    en_US: The wallet that signs and pays.
+  llm_description: The wallet address that will sign and pay; the transaction is built for it.
+  form: llm
+- name: dest_chain
+  type: select
+  required: false
+  label:
+    en_US: Destination chain
+  human_description:
+    en_US: Only for a cross-chain swap.
+  llm_description: Optional destination chain for a cross-chain swap.
+  form: llm
+  options:
+  - value: ethereum
+    label:
+      en_US: ethereum
+  - value: base
+    label:
+      en_US: base
+  - value: arbitrum
+    label:
+      en_US: arbitrum
+  - value: optimism
+    label:
+      en_US: optimism
+  - value: polygon
+    label:
+      en_US: polygon
+  - value: bsc
+    label:
+      en_US: bsc
+  - value: avalanche
+    label:
+      en_US: avalanche
+  - value: linea
+    label:
+      en_US: linea
+  - value: bitcoin
+    label:
+      en_US: bitcoin
+  - value: solana
+    label:
+      en_US: solana
+- name: recipient
+  type: string
+  required: false
+  label:
+    en_US: Recipient
+  human_description:
+    en_US: Optional receiver; required when the destination chain uses another address format.
+  llm_description: Optional receiving address; required when the destination chain uses another address format.
+  form: llm
+- name: slippage_bps
+  type: number
+  required: false
+  default: 50
+  label:
+    en_US: Slippage (bps)
+  human_description:
+    en_US: Allowed slippage in basis points (50 = 0.5%).
+  form: form
+- name: source
+  type: select
+  required: false
+  default: best
+  label:
+    en_US: Source
+  human_description:
+    en_US: best compares the sources for the route and builds the best net output.
+  form: form
+  options:
+  - value: 'best'
+    label:
+      en_US: 'best'
+  - value: '0x'
+    label:
+      en_US: '0x'
+  - value: 'kyberswap'
+    label:
+      en_US: 'kyberswap'
+  - value: 'velora'
+    label:
+      en_US: 'velora'
+  - value: 'cow'
+    label:
+      en_US: 'cow'
+  - value: 'jupiter'
+    label:
+      en_US: 'jupiter'
+  - value: 'relay'
+    label:
+      en_US: 'relay'
+  - value: 'lifi'
+    label:
+      en_US: 'lifi'
+  - value: 'debridge'
+    label:
+      en_US: 'debridge'
+  - value: 'thorchain'
+    label:
+      en_US: 'thorchain'
+
+extra:
+  python:
+    source: tools/swap_quote.py
